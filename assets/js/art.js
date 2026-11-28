@@ -8,13 +8,14 @@ const MONO = "JetBrains Mono, ui-monospace, monospace";
 function frame(u, inner, { label, a = "#1D4ED8", b = "#7C3AED", ax = 470, ay = 150, bx = 620, by = 250 }) {
   return `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter id="b${u}" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1400" height="920"><feGaussianBlur stdDeviation="42"/></filter>
     <filter id="s${u}" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1400" height="920"><feGaussianBlur stdDeviation="4"/></filter>
     <pattern id="g${u}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(157,187,245,.08)"/></pattern>
+    <radialGradient id="ga${u}"><stop offset="0" stop-color="${a}" stop-opacity=".95"/><stop offset=".55" stop-color="${a}" stop-opacity=".45"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gb${u}"><stop offset="0" stop-color="${b}" stop-opacity=".85"/><stop offset=".55" stop-color="${b}" stop-opacity=".35"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="800" height="320" fill="${C.night}"/>
-  <ellipse cx="${ax}" cy="${ay}" rx="250" ry="110" fill="${a}" filter="url(#b${u})" opacity=".9"/>
-  <ellipse cx="${bx}" cy="${by}" rx="150" ry="70" fill="${b}" filter="url(#b${u})" opacity=".75"/>
+  <ellipse cx="${ax}" cy="${ay}" rx="330" ry="160" fill="url(#ga${u})"/>
+  <ellipse cx="${bx}" cy="${by}" rx="210" ry="110" fill="url(#gb${u})"/>
   <rect width="800" height="320" fill="url(#g${u})"/>
   ${inner}
   <text x="136" y="272" font-family="${MONO}" font-size="11" letter-spacing="1.5" fill="${C.label}">${label}</text>

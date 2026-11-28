@@ -90,10 +90,10 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 10px 12px 10px 16px;
   border-radius: var(--r-md);
-  background: rgba(10, 18, 52, .66);
+  background: rgba(10, 18, 52, .74);
   border: 1px solid rgba(157, 187, 245, .24);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--white);
   transition: background .3s ease, box-shadow .3s ease;
 }
@@ -176,8 +176,7 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
 /* sharp-cornered outline button */
 .btn-ghost-dark {
   clip-path: none; border-radius: 3px; color: var(--white);
-  background: rgba(8, 14, 42, .6); border: 1.5px solid rgba(255, 255, 255, .7);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 14, 42, .78); border: 1.5px solid rgba(255, 255, 255, .7);
 }
 .btn-ghost-dark:hover { color: var(--white); background: rgba(37, 99, 235, .35); border-color: var(--white); }
 .btn-orange {
@@ -232,7 +231,7 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 24px;
   font: 13px var(--f-mono); color: #BFE6FF;
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(157, 187, 245, .3);
-  padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(6px);
+  padding: 8px 14px; border-radius: 999px;
 }
 .badge[hidden] { display: none; }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; animation: live 2s infinite; }
@@ -254,8 +253,7 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
 .chip-frame { position: absolute; inset: 20px 30px; background: rgba(150, 190, 255, .35); padding: 1px; }
 .chip-glass {
   width: 100%; height: 100%;
-  background: rgba(8, 16, 48, .42);
-  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  background: rgba(8, 16, 48, .45);
 }
 .chip-glass svg { width: 100%; height: 100%; display: block; }
 .info-card {
@@ -360,7 +358,7 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
 .skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .skill { background: rgba(150, 190, 255, .3); padding: 1px; transition: background .3s ease; }
 .skill:hover { background: linear-gradient(135deg, var(--sky), #8B5CF6); }
-.skill .in { background: rgba(8, 16, 48, .8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 22px; height: 100%; }
+.skill .in { background: rgba(8, 16, 48, .86); padding: 22px; height: 100%; }
 .skill h3 { margin: 0 0 14px; font: 500 13px var(--f-mono); letter-spacing: .1em; color: var(--cyan-glow); text-transform: uppercase; }
 .skill ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .skill li { font-size: 14px; color: #DCE6F7; padding: 4px 10px; border: 1px solid rgba(157, 187, 245, .25); border-radius: 999px; }
@@ -460,8 +458,8 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
 /* ---------- Animations ---------- */
 .drift  { animation: drift 16s ease-in-out infinite alternate; will-change: transform; }
 .drift2 { animation: drift2 20s ease-in-out infinite alternate; will-change: transform; }
-@keyframes drift  { from { transform: scale(1.22) translate(0, 0) rotate(0); } to { transform: scale(1.22) translate(-2%, 1.5%) rotate(-2deg); } }
-@keyframes drift2 { from { transform: scale(1.22) translate(0, 0) rotate(0); } to { transform: scale(1.22) translate(2%, -1.5%) rotate(2deg); } }
+@keyframes drift  { from { transform: scale(1.22) translate(0, 0); } to { transform: scale(1.22) translate(-2.5%, 1.8%); } }
+@keyframes drift2 { from { transform: scale(1.22) translate(0, 0); } to { transform: scale(1.22) translate(2.5%, -1.8%); } }
 .spark { stroke-dasharray: 40 2400; animation: spark 4.5s cubic-bezier(.5, 0, .5, 1) infinite; }
 .spark.s2 { animation-delay: -2.2s; animation-duration: 5.5s; }
 @keyframes spark { from { stroke-dashoffset: 2440; } to { stroke-dashoffset: 0; } }
@@ -476,6 +474,11 @@ h1, h2, h3 { font-family: var(--f-display); letter-spacing: -0.02em; line-height
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); } 70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+
+/* Card graphics only animate while hovered (keeps scrolling smooth) */
+.pcard .art .trace, .pcard .art .spark { animation-play-state: paused; }
+.pcard:hover .art .trace, .pcard:hover .art .spark { animation-play-state: running; }
+.glow-layer { contain: strict; will-change: transform; } /* drawn once, then just moved */
 
 /* Pause effects in panels that are off-screen (saves battery) */
 .paused *, .paused { animation-play-state: paused !important; }
