@@ -1,0 +1,75 @@
+{
+  "name": "Ajitesh Srivastava",
+  "initials": "AS",
+  "shortTitle": "ECE · CMU",
+  "location": "Pittsburgh, PA",
+  "email": "Ajitesh_Srivastava@outlook.com",
+
+  "links": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ajitesh-srivastava" }
+  ],
+
+  "resumes": [
+    { "label": "Hardware resume", "note": "PCB, FPGA, circuits (ECE focus)", "file": "resume/Ajitesh_Srivastava_Hardware_Resume.pdf" },
+    { "label": "Software resume", "note": "Python, C++, ML, data (CS focus)", "file": "resume/Ajitesh_Srivastava_Software_Resume.pdf" }
+  ],
+
+  "hero": {
+    "badge": "Open to Summer 2027 internships",
+    "line1": "I build where",
+    "glowA": "hardware",
+    "line2": "meets",
+    "glowB": "software.",
+    "tagline": "PCB · FPGA · Embedded · ML",
+    "intro": "Electrical & Computer Engineering at **Carnegie Mellon**. I design PCBs, write SystemVerilog for FPGAs, and have shipped Python and Unity work for aerospace research and Boeing.",
+    "nowBuilding": { "label": "Now building", "title": "Rocket Video Downlink", "detail": "FPGA · SystemVerilog" },
+    "latestRole": { "label": "Latest role", "title": "The Boeing Company", "detail": "Design/Stress Engineering Intern" }
+  },
+
+  "experience": [
+    {
+      "company": "The Boeing Company",
+      "role": "Design/Stress Engineering Intern",
+      "when": "2026.06",
+      "dot": "orange",
+      "points": [
+        "Designed a wing box assembly in CATIA and performed structural finite element analysis (FEA) in FEMAP; independently checked results with Excel-based engineering calculations.",
+        "Collaborated with design, stress, tooling, and manufacturing teams to develop fixtures and revise the assembly to meet updated specifications.",
+        "Fabricated and assembled a wing box prototype; conducted load testing and presented analytical vs. experimental results to site leadership."
+      ]
+    },
+    {
+      "company": "National Institute for Aviation Research",
+      "role": "Student Research Associate",
+      "when": "2025.06 – 07",
+      "dot": "blue",
+      "points": [
+        "Developed interactive scientific-data visualization features in Unity using C# and HLSL GPU shaders on an anatomically accurate 3D human model.",
+        "Debugged legacy features, used Git and Azure DevOps for version control, and wrote technical documentation to support maintainability and team handoff."
+      ]
+    },
+    {
+      "company": "National Institute for Aviation Research",
+      "role": "Student Research Assistant, Data Engineering & AI",
+      "when": "2024.05 – 08",
+      "dot": "magenta",
+      "points": [
+        "Built Python pipelines to extract, clean, and transform PDF and Excel data into structured CSV files for SQL database integration.",
+        "Created and labeled datasets and trained a YOLOv8 vehicle detector, measuring approximately 99% precision on a test set of roughly 1,000 images.",
+        "Built workflow automation and data-manipulation apps with Microsoft PowerApps and Power Automate."
+      ]
+    }
+  ],
+
+  "skills": [
+    { "group": "Hardware", "items": ["Altium Designer", "KiCad", "PCB layout", "Circuit design", "Digital logic", "FPGA development", "Soldering"] },
+    { "group": "Languages", "items": ["Python", "C++", "C#", "HLSL", "SystemVerilog"] },
+    { "group": "Software & ML", "items": ["Git", "Azure DevOps", "Unity", "YOLOv8", "Data pipelines", "PowerApps", "Power Automate"] },
+    { "group": "Mechanical", "items": ["CATIA", "FEMAP", "FEA", "Excel analysis", "Prototype load testing"] }
+  ],
+
+  "contact": {
+    "heading": "Let's build something.",
+    "text": "Recruiting for hardware, embedded or software roles? I'd love to talk."
+  }
+}
